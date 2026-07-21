@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignalForge de rinide | Analyse de trading intelligente</title>
+    <meta
+      name="description"
+      content="Plateforme de trading pour analyser concrètement les entrées, stops, take profits et prises de position avec un design premium."
+    />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="/" />
+    <meta property="og:title" content="SignalForge | Analyse de trading intelligente" />
+    <meta property="og:description" content="Analysez vos setups de trading avec des statistiques concrètes et une base locale robuste." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(10, 20, 39, 0.92);
+        --panel-2: #0f1d33;
+        --text: #f4f7fb;
+        --muted: #8da0bb;
+        --accent: #57d1ff;
+        --accent-2: #7c5cff;
+        --good: #23d18b;
+        --warn: #ffb84d;
+        --danger: #ff5e7a;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(87, 209, 255, 0.2), transparent 30%),
+          linear-gradient(135deg, var(--bg), #111c32);
+        min-height: 100vh;
+      }
+
+      .container {
+        width: min(1180px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 1.2rem 0 3rem;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2rem;
+        padding: 2rem 0 3rem;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.05;
+        margin: 0 0 1rem;
+      }
+
+      .hero p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+
+      .badge {
+        display: inline-block;
+        margin-bottom: 1rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(87, 209, 255, 0.14);
+        color: var(--accent);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1.4rem;
+      }
+
+      .btn {
+        border: none;
+        cursor: pointer;
+        padding: 0.8rem 1.1rem;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #fff;
+      }
+
+      .btn-secondary {
+        background: rgba(255,255,255,0.06);
+        color: var(--text);
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        padding: 1.2rem;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .mini-card {
+        padding: 0.9rem;
+        border-radius: 16px;
+        background: var(--panel-2);
+      }
+
+      .mini-card strong { display: block; font-size: 1.1rem; margin-top: 0.3rem; }
+      .muted { color: var(--muted); font-size: 0.92rem; }
+
+      .content {
+        display: grid;
+        gap: 1.2rem;
+        padding-bottom: 3rem;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .feature-card {
+        padding: 1rem;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .feature-card h4 { margin: 0 0 0.35rem; }
+      .feature-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+      .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; }
+
+      form {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      label { font-size: 0.92rem; color: var(--muted); }
+
+      input, select, textarea {
+        width: 100%;
+        padding: 0.8rem 0.9rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.1);
+        background: rgba(255,255,255,0.06);
+        color: var(--text);
+      }
+
+      textarea { min-height: 90px; resize: vertical; }
+
+      .result-card {
+        padding: 1rem;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(87,209,255,0.18), rgba(124,92,255,0.16));
+        border: 1px solid rgba(255,255,255,0.12);
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        margin-right: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .pill.good { background: rgba(35,209,139,0.2); color: var(--good); }
+      .pill.warn { background: rgba(255,184,77,0.2); color: var(--warn); }
+      .pill.danger { background: rgba(255,94,122,0.2); color: var(--danger); }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+        margin-top: 0.8rem;
+      }
+
+      .metric {
+        padding: 0.8rem;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.06);
+      }
+
+      .metric .value { font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem; }
+
+      .history-list {
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      .insight-list {
+        display: grid;
+        gap: 0.7rem;
+        margin-top: 0.9rem;
+      }
+
+      .insight-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.7rem 0.8rem;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+      }
+
+      .history-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 0.95rem;
+        background: rgba(255,255,255,0.05);
+        border-radius: 14px;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 1.2rem 0 2rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero, .grid-2 { grid-template-columns: 1fr; }
+        .metrics, .mini-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <div class="topbar">
+        <div class="brand">SignalForge</div>
+        <div class="muted">Analyse trading • Entrées • Positions • HTTPS ready</div>
+      </div>
+
+      <div class="hero">
+        <div>
+          <div class="badge">⚡ Analyse concrète de setups</div>
+          <h1>Transformez vos idées de trading en décisions claires.</h1>
+          <p>
+            Créez des analyses fiables sur les entrées, les stops, les take profits et la prise de position avec une interface premium et une base locale robuste déjà intégrée.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#analyzer">Lancer une analyse</a>
+            <a class="btn btn-secondary" href="#history">Voir les historiques</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Performance du jour</h3>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span class="muted">Setups validés</span>
+              <strong id="setupCount">0</strong>
+            </div>
+            <div class="mini-card">
+              <span class="muted">RR moyen</span>
+              <strong id="rrValue">0.00</strong>
+            </div>
+            <div class="mini-card">
+              <span class="muted">Confiance</span>
+              <strong id="confidenceValue">0%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container content">
+      <section class="feature-grid">
+        <article class="feature-card">
+          <h4>Entrées structuré</h4>
+          <p>Définissez vos points d’entrée, SL et TP avec une logique de risque claire.</p>
+        </article>
+        <article class="feature-card">
+          <h4>Prise de position</h4>
+          <p>Évaluez la taille de position et la gestion du risque avant chaque trade.</p>
+        </article>
+        <article class="feature-card">
+          <h4>Historique intelligent</h4>
+          <p>Chaque analyse est sauvegardée pour suivre vos setups et corriger votre plan.</p>
+        </article>
+      </section>
+
+      <section class="grid-2" id="analyzer">
+        <div class="panel">
+          <h3>Analyse instantanée</h3>
+          <form id="analysisForm">
+            <label>Actif</label>
+            <select id="asset" required>
+              <option value="BTC/USD">BTC/USD</option>
+              <option value="EUR/USD">EUR/USD</option>
+              <option value="NASDAQ">NASDAQ</option>
+              <option value="XAU/USD">XAU/USD</option>
+            </select>
+
+            <label>Timeframe</label>
+            <select id="timeframe" required>
+              <option value="15m">15m</option>
+              <option value="1H">1H</option>
+              <option value="4H">4H</option>
+              <option value="Daily">Daily</option>
+            </select>
+
+            <label>Entrée</label>
+            <input id="entry" type="number" step="0.01" value="65000" required />
+
+            <label>Stop Loss</label>
+            <input id="stopLoss" type="number" step="0.01" value="62000" required />
+
+            <label>Take Profit</label>
+            <input id="takeProfit" type="number" step="0.01" value="71000" required />
+
+            <label>Size / position</label>
+            <input id="positionSize" type="number" step="0.01" value="0.8" required />
+
+            <label>Commentaire de setup</label>
+            <textarea id="notes" placeholder="Ex. : cassure de range, volume croissant, confirmation sur 4H...">Réaction au niveau de support avec confirmation.</textarea>
+
+            <button class="btn btn-primary" type="submit">Générer l'analyse</button>
+          </form>
+        </div>
+
+        <div class="panel" id="resultPanel">
+          <h3>Analyse générée</h3>
+          <div id="resultCard" class="result-card">
+            <p class="muted">Remplissez le formulaire pour obtenir une analyse concrète.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="history">
+        <h3>Base locale de données</h3>
+        <p class="muted">
+          Les analyses sont enregistrées localement dans votre navigateur, ce qui permet un stockage durable pour des tests et une utilisation rapide.
+        </p>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">SignalForge • Déploiement prêt pour HTTPS • Optimisé pour Google, Safari et les moteurs de recherche.</div>
+    </footer>
+
+    <script>
+      const STORAGE_KEY = "signalforge-analyses-v1";
+      const DB_NAME = "SignalForgeDB";
+      const STORE_NAME = "analyses";
+      let dbPromise = null;
+
+      const defaults = [
+        {
+          id: crypto.randomUUID(),
+          asset: "BTC/USD",
+          timeframe: "4H",
+          entry: 65000,
+          stopLoss: 62000,
+          takeProfit: 71000,
+          positionSize: 0.8,
+          notes: "Breakout sur zone de résistance avec confirmation de momentum.",
+          createdAt: new Date().toISOString(),
+          score: 83,
+          confidence: 86,
+          rr: 2.75,
+          bias: "Long"
+        },
+        {
+          id: crypto.randomUUID(),
+          asset: "EUR/USD",
+          timeframe: "1H",
+          entry: 1.085,
+          stopLoss: 1.078,
+          takeProfit: 1.095,
+          positionSize: 1.2,
+          notes: "Retest de structure avec rebond sur support majeur.",
+          createdAt: new Date().toISOString(),
+          score: 74,
+          confidence: 71,
+          rr: 1.88,
+          bias: "Long"
+        }
+      ];
+
+      function fallbackLoadAnalyses() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
+            return defaults;
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : defaults;
+        } catch {
+          return defaults;
+        }
+      }
+
+      function fallbackSaveAnalyses(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function openDb() {
+        if (dbPromise) return dbPromise;
+
+        dbPromise = new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, 1);
+          request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              const store = db.createObjectStore(STORE_NAME, { keyPath: "id" });
+              store.createIndex("createdAt", "createdAt", { unique: false });
+            }
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+
+        return dbPromise;
+      }
+
+      async function loadAnalyses() {
+        try {
+          const db = await openDb();
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const store = tx.objectStore(STORE_NAME);
+          const records = await new Promise((resolve, reject) => {
+            const request = store.getAll();
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+          });
+          return records && records.length ? records : fallbackLoadAnalyses();
+        } catch {
+          return fallbackLoadAnalyses();
+        }
+      }
+
+      async function saveAnalyses(list) {
+        try {
+          const db = await openDb();
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          store.clear();
+          list.forEach((item) => store.put(item));
+          await new Promise((resolve, reject) => {
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          fallbackSaveAnalyses(list);
+        } catch {
+          fallbackSaveAnalyses(list);
+        }
+      }
+
+      function getRiskReward(entry, stopLoss, takeProfit) {
+        const risk = Math.abs(entry - stopLoss);
+        const reward = Math.abs(takeProfit - entry);
+        return risk ? (reward / risk).toFixed(2) : "0.00";
+      }
+
+      function getScore(entry, stopLoss, takeProfit, positionSize, notes) {
+        const rrValue = Number(getRiskReward(entry, stopLoss, takeProfit));
+        const noteWeight = notes.length > 30 ? 12 : 6;
+        const sizeWeight = positionSize > 0.5 ? 10 : 6;
+        const rrScore = Math.min(100, rrValue * 20);
+        return Math.round(Math.min(100, rrScore + noteWeight + sizeWeight));
+      }
+
+      function buildAnalysis(data) {
+        const rr = getRiskReward(data.entry, data.stopLoss, data.takeProfit);
+        const score = getScore(data.entry, data.stopLoss, data.takeProfit, data.positionSize, data.notes);
+        const confidence = Math.min(99, Math.round(score * 0.9 + (data.positionSize > 0.5 ? 5 : 0)));
+        const bias = Number(data.entry) > Number(data.stopLoss) ? "Long" : "Short";
+        const riskAmount = Math.abs(data.entry - data.stopLoss);
+        const rewardAmount = Math.abs(data.takeProfit - data.entry);
+        const positionRisk = riskAmount * data.positionSize;
+        const recommendation = score >= 80 ? "Entrée solide à suivre" : score >= 70 ? "Setup intéressant, prudence requise" : "Setup à revoir";
+
+        return {
+          ...data,
+          rr: Number(rr),
+          score,
+          confidence,
+          bias,
+          riskAmount,
+          rewardAmount,
+          positionRisk,
+          recommendation
+        };
+      }
+
+      function renderSummary(list) {
+        const setupCount = document.getElementById("setupCount");
+        const rrValue = document.getElementById("rrValue");
+        const confidenceValue = document.getElementById("confidenceValue");
+
+        const avgRr = list.reduce((acc, item) => acc + item.rr, 0) / list.length;
+        const avgConfidence = Math.round(list.reduce((acc, item) => acc + item.confidence, 0) / list.length);
+
+        setupCount.textContent = list.length;
+        rrValue.textContent = avgRr.toFixed(2);
+        confidenceValue.textContent = `${avgConfidence}%`;
+      }
+
+      function renderResult(item) {
+        const container = document.getElementById("resultCard");
+        container.innerHTML = `
+          <div class="pill good">${item.bias}</div>
+          <div class="pill ${item.score >= 80 ? "good" : item.score >= 70 ? "warn" : "danger"}">${item.asset}</div>
+          <h4 style="margin: 0.7rem 0 0.4rem; font-size: 1.2rem;">Entrée ${item.entry} • Stop ${item.stopLoss}</h4>
+          <p class="muted">${item.notes}</p>
+          <div class="metrics">
+            <div class="metric">
+              <div class="muted">R:R</div>
+              <div class="value">${item.rr}:1</div>
+            </div>
+            <div class="metric">
+              <div class="muted">Score</div>
+              <div class="value">${item.score}/100</div>
+            </div>
+            <div class="metric">
+              <div class="muted">Confiance</div>
+              <div class="value">${item.confidence}%</div>
+            </div>
+          </div>
+          <div class="insight-list">
+            <div class="insight-item"><span class="muted">Risque</span><strong>${item.riskAmount}</strong></div>
+            <div class="insight-item"><span class="muted">Gain potentiel</span><strong>${item.rewardAmount}</strong></div>
+            <div class="insight-item"><span class="muted">Recommandation</span><strong>${item.recommendation}</strong></div>
+          </div>
+        `;
+      }
+
+      function renderHistory(list) {
+        const container = document.getElementById("historyList");
+        if (!list.length) {
+          container.innerHTML = '<div class="muted">Aucune analyse enregistrée.</div>';
+          return;
+        }
+
+        container.innerHTML = list
+          .slice()
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+          .map((item) => `
+            <div class="history-item">
+              <div>
+                <strong>${item.asset} • ${item.timeframe}</strong><br />
+                <span class="muted">Entrée ${item.entry} | SL ${item.stopLoss} | TP ${item.takeProfit}</span>
+              </div>
+              <div class="pill ${item.score >= 80 ? "good" : item.score >= 70 ? "warn" : "danger"}">${item.score}/100</div>
+            </div>
+          `)
+          .join("");
+      }
+
+      async function render() {
+        const analyses = await loadAnalyses();
+        renderSummary(analyses);
+        renderHistory(analyses);
+        if (analyses.length) {
+          renderResult(analyses[0]);
+        }
+      }
+
+      document.getElementById("analysisForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = {
+          asset: document.getElementById("asset").value,
+          timeframe: document.getElementById("timeframe").value,
+          entry: Number(document.getElementById("entry").value),
+          stopLoss: Number(document.getElementById("stopLoss").value),
+          takeProfit: Number(document.getElementById("takeProfit").value),
+          positionSize: Number(document.getElementById("positionSize").value),
+          notes: document.getElementById("notes").value || "Aucune note ajoutée"
+        };
+
+        const analysis = buildAnalysis(formData);
+        const analyses = await loadAnalyses();
+        analyses.unshift({ ...analysis, id: crypto.randomUUID(), createdAt: new Date().toISOString() });
+        await saveAnalyses(analyses.slice(0, 8));
+        await render();
+      });
+
+      window.addEventListener("DOMContentLoaded", render);
+    </script>
+  </body>
+</html>
